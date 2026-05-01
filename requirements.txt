@@ -1,0 +1,6 @@
+anthropic>=0.28.0
+openai>=1.30.0
+pydantic>=2.0
+pytest>=8.0
+black>=24.0
+mypy>=1.10

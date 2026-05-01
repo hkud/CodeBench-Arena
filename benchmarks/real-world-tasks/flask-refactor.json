@@ -1,0 +1,10 @@
+{
+  "name": "flask-to-fastapi-refactor",
+  "difficulty": "medium",
+  "category": "framework-migration",
+  "prompt": "Refactor the following Flask application to FastAPI. Requirements:\n1. Convert all @app.route decorators to FastAPI path operations\n2. Replace flask.request with FastAPI dependency injection\n3. Use Pydantic models for request/response validation\n4. Maintain all existing functionality including error handling\n5. Add async support where beneficial\n\nInput code:\n```python\nfrom flask import Flask, request, jsonify\n\napp = Flask(__name__)\n\n@app.route('/api/users', methods=['POST'])\ndef create_user():\n    data = request.get_json()\n    if not data or 'name' not in data:\n        return jsonify({'error': 'Name required'}), 400\n    user_id = len(users) + 1\n    users[user_id] = data\n    return jsonify({'id': user_id, **data}), 201\n\nusers = {}\n```",
+  "expected_outputs": ["FastAPI app with Pydantic models", "Type hints throughout", "Async endpoints"],
+  "evaluation_criteria": ["functional_correctness", "type_safety", "idiomatic_patterns"],
+  "max_tokens": 2048,
+  "temperature": 0.2
+}
